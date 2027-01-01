@@ -1,0 +1,40 @@
+{
+ "name": "simple",
+ "recorded": "2026-12-30",
+ "alertAfter": 17,
+ "harmless": [
+  "certutil -hashfile C:\\Windows\\win.ini SHA256",
+  "schtasks /query /fo LIST",
+  "reg add HKCU\\Software\\ExampleApp /v Theme /t REG_SZ /d dark /f",
+  "net user",
+  "vssadmin list shadows"
+ ],
+ "steps": [
+  {
+   "ms": 0,
+   "command": "net user demo_helper /add",
+   "meaning": "Creates a new account",
+   "rules": [
+    {
+     "name": "New User Created Via Net.EXE",
+     "alertAfter": 17,
+     "why": "The net tool was run with both user and add.",
+     "author": "Endgame, JHasenbusch (adapted to Sigma for oscd.community)",
+     "alertAt": "19:08:01"
+    }
+   ],
+   "goal": "A spare account lets an attacker come back even if the first way in is closed.",
+   "logged": [
+    {
+     "at": "19:07:43.902",
+     "command": "net  user demo_helper /add"
+    },
+    {
+     "at": "19:07:43.908",
+     "command": "C:\\WINDOWS\\system32\\net1  user demo_helper /add"
+    }
+   ]
+  }
+ ],
+ "sha256": "226191ec57557c274faafcdd100f582e47889f779829e4224ec8a7b25c1ab27b"
+}

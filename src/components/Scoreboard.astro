@@ -1,0 +1,13 @@
+---
+/** One square per attack test. */
+import measured from '../data/measured.json';
+---
+<ul class="score">
+  {measured.map((t) => (
+    <li>
+      <h3>{t.name}</h3>
+      <div><span class="sq" aria-hidden="true">{Array.from({ length: t.valid }, (_, i) => <i class={i < t.caught ? '' : 'miss'} />)}</span><span>{t.caught} of {t.valid}</span></div>
+      <p>{t.missed}</p>
+    </li>
+  ))}
+</ul>

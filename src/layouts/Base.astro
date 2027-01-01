@@ -1,0 +1,47 @@
+---
+import '../styles/site.css';
+import { cv, github, linkedin } from '../lib/site';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const here = Astro.url.pathname;
+const url = new URL(here, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#141312" />
+    <meta name="referrer" content="no-referrer" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL('/images/share.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/GeistVF.woff" as="font" type="font/woff" crossorigin />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wide">
+      <nav aria-label="Main">
+        {here !== '/' && <a class="home" href="/">Ash</a>}
+        <a href="/#experience">Experience</a>
+        <a href="/#projects" aria-current={here.startsWith('/projects/') ? 'true' : undefined}>Projects</a>
+        <a href="/#contact">Contact</a>
+        <a class="extra" href={cv}>CV</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="wide">
+      <p class="links"><a href={github}>GitHub</a><a href={linkedin}>LinkedIn</a><a href={cv}>CV (PDF)</a></p>
+      <p>No cookies and no trackers on this site.</p>
+      <p class="links"><a href="#top">Back to top</a></p>
+    </footer>
+    <script>import '../lib/menu';</script>
+  </body>
+</html>

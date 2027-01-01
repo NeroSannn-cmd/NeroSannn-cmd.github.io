@@ -1,0 +1,16 @@
+---
+/** A drawing, not a screenshot: the real agents belong to an employer. */
+const checks = ['Sender', 'Links', 'Reputation'];
+---
+<svg class="drawing" viewBox="0 0 800 500" role="img" aria-label="Drawing: an email is checked for its sender, links and reputation, the agent suggests a verdict, and the analyst agrees or changes it">
+  {checks.map((_, i) => <path class="wire" d={`M196 250 C240 250 230 ${130 + i * 120} 274 ${130 + i * 120} M444 ${130 + i * 120} C488 ${130 + i * 120} 478 250 522 250`} />)}
+  <rect class="paper" x="44" y="190" width="152" height="120" rx="8" />
+  <path class="fold" d="M48 198 L120 258 L192 198" />
+  {checks.map((c, i) => <g><rect class="chip" x="274" y={96 + i * 120} width="170" height="68" rx="8" /><text x="359" y={139 + i * 120} text-anchor="middle">{c}</text></g>)}
+  <rect class="chip" x="522" y="96" width="234" height="308" rx="8" />
+  <text class="dim" x="546" y="142">Suggested</text>
+  <text class="big" x="546" y="182">Phishing</text>
+  <path class="lines" d="M546 222h186M546 248h150M546 274h170" />
+  <rect class="yes" x="546" y="322" width="90" height="56" rx="6" /><text class="on" x="591" y="358" text-anchor="middle">Agree</text>
+  <rect class="no" x="646" y="322" width="90" height="56" rx="6" /><text x="691" y="358" text-anchor="middle">Edit</text>
+</svg>

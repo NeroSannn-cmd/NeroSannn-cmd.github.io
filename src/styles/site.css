@@ -1,0 +1,232 @@
+@font-face { font-family: Geist; src: url(/fonts/GeistVF.woff) format('woff'); font-weight: 100 900; font-display: swap }
+@font-face { font-family: 'Geist Mono'; src: url(/fonts/GeistMonoVF.woff) format('woff'); font-weight: 100 900; font-display: swap }
+
+:root {
+  color-scheme: dark;
+  --red: #ff5a3c; --field: #2b2725; --raised: #1f1d1b; --ground: #141312; --ink: #f6f3f0; --soft: #b9b1ab; --line: #ffffff24;
+  --edge: max(5vw, 1.25rem, calc((100vw - 1240px) / 2));
+  --gap: clamp(3rem, 7vw, 6rem);
+}
+@view-transition { navigation: auto }
+::selection { background: var(--red); color: var(--ground) }
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem }
+body { display: flex; flex-direction: column; min-height: 100svh; margin: 0; background: var(--ground); color: var(--ink); font: 1.0625rem/1.6 Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0 }
+ul, ol { list-style: none }
+img { display: block; max-width: 100%; height: auto; border-radius: 6px }
+p, li { text-wrap: pretty }
+h1, h2, h3 { font-weight: 620; text-wrap: balance }
+h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.04; letter-spacing: -.035em }
+h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.12; letter-spacing: -.025em }
+h3 { font-size: 1.125rem; line-height: 1.35 }
+a { color: inherit; text-decoration-color: var(--red); text-underline-offset: .25em; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+code { font-family: 'Geist Mono', ui-monospace, monospace; font-size: .9em; overflow-wrap: anywhere }
+.wide { padding-inline: var(--edge) }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.skip { position: absolute; left: -99rem }
+.skip:focus { left: 1rem; top: 1rem; z-index: 9; background: var(--ink); color: var(--ground); padding: .75rem 1rem }
+
+nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem }
+nav a { padding: .6rem 0; text-decoration: none }
+nav a:hover, nav a[aria-current] { text-decoration: underline }
+header { position: sticky; top: 0; z-index: 5; background: var(--ground); padding-block: .4rem }
+header nav { justify-content: flex-end }
+header .home { font-weight: 650; margin-right: auto }
+body > footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.5rem 2rem; color: var(--soft); background: var(--raised) }
+
+.button { background: var(--red); color: var(--ground); border: 0; border-radius: 4px; font: inherit; font-weight: 650; padding: .75rem 1.4rem; min-height: 48px; cursor: pointer }
+.button:hover { background: #ff7257 }
+.links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem }
+.links a { font-weight: 600; padding-block: .5rem }
+
+a.button { display: inline-flex; align-items: center; color: var(--ground); text-decoration: none }
+
+/* Home */
+.hero { display: grid; align-content: space-between; gap: 3rem; min-height: min(38rem, 74svh); padding-block: clamp(2.5rem, 9vh, 6rem) clamp(2.5rem, 7vh, 4.5rem) }
+.hero h1 { font-size: clamp(8rem, 25vw, 20rem); line-height: .95; letter-spacing: -.055em; margin-left: -.03em; white-space: nowrap }
+.who, .split { display: grid; grid-template-columns: 6fr 6fr; gap: 1.5rem 4rem }
+.role { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 550; line-height: 1.2; letter-spacing: -.02em; max-width: 17em; text-wrap: balance }
+.who div > p:first-child { color: var(--soft); max-width: 32rem }
+.hero .links { align-items: center; margin-top: 1.5rem }
+main { flex: 1 }
+.band { padding-block: clamp(3.5rem, 7.5vw, 6.5rem) 0 }
+.split > div > h3 { margin-top: 1.5rem; font-size: 1.375rem }
+.split > div > p { color: var(--soft) }
+.did-list li { padding-block: 1.4rem; border-top: 1px solid var(--line) }
+.did-list li:first-child { border-top: 0; padding-top: .35rem }
+.did-list h3 { font-size: 1.375rem; letter-spacing: -.01em }
+.did-list p { color: var(--soft); margin-top: .3rem; max-width: 36rem }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem 4rem; margin-top: 2.5rem }
+.cards li { position: relative }
+.drawing { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 10px; background: var(--raised) }
+.made span { white-space: nowrap }
+.cards h3 { margin-top: 1.4rem; font-size: 1.75rem; letter-spacing: -.02em }
+.cards h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 10px }
+.cards h3 a:focus-visible { outline: none }
+.cards h3 a:focus-visible::after { outline: 3px solid var(--ink); outline-offset: 6px }
+.cards p { color: var(--soft); margin-top: .5rem; max-width: 34rem }
+.cards .kind { color: var(--ink); font-size: .9375rem; margin-top: .75rem }
+.cards li:hover h3 a { text-decoration-thickness: 3px }
+.cards li:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 4rem; align-items: center }
+
+/* Projects */
+.top { display: grid; gap: clamp(1.5rem, 4vw, 3rem); padding-block: clamp(2rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 4rem) }
+.top h1 { font-size: clamp(2.6rem, 9vw, 7.5rem); line-height: .98; letter-spacing: -.05em }
+.top .links { align-items: center }
+.who .links { margin-top: 1.25rem }
+.parts { gap: 0 1.5rem; margin-top: 1.25rem }
+.parts p { width: 100%; color: var(--soft); font-size: .9375rem }
+.parts a { padding: .5rem 0; font-weight: 600; text-decoration: underline; text-decoration-color: var(--red) }
+.showcase { background: var(--raised); border-radius: 10px; padding: clamp(1rem, 2.5vw, 2rem) clamp(1rem, 2.5vw, 2rem) 1.25rem }
+.showcase :is(img, video) { display: block; width: 100%; height: auto; border-radius: 8px }
+.showcase ol { list-style: decimal; padding-left: 1.4rem; max-width: 46rem; color: var(--soft) }
+.showcase li { padding: .2rem 0 }
+.showcase .drawing { max-width: 52rem; margin-inline: auto }
+.lead { font-size: 1.25rem; line-height: 1.5; max-width: 46rem; margin-top: 1.25rem; color: var(--soft) }
+.pairs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 3rem; margin-top: 3rem }
+.pairs li { border-top: 3px solid var(--red); padding-top: 1.1rem }
+.pairs h3 { font-size: 1.375rem }
+.pairs p { color: var(--soft); margin-top: .4rem }
+#result h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.04; letter-spacing: -.035em }
+#result p:not(.links) { font-size: 1.25rem; line-height: 1.5; color: var(--soft); max-width: 36rem }
+#result .links { margin-top: .75rem }
+.proof { padding-top: 2.5rem }
+.next { display: block }
+.next p { color: var(--soft) }
+.next a { display: inline-block; padding: .3rem 0; font-size: clamp(2rem, 5vw, 4rem); font-weight: 620; line-height: 1.15; letter-spacing: -.03em; text-decoration: underline; text-decoration-color: var(--red) }
+.contact { background: var(--raised); margin-top: clamp(4rem, 9vw, 8rem); padding-block: clamp(3.5rem, 7.5vw, 6.5rem) clamp(2.5rem, 5vw, 4rem) }
+.contact h2 { font-size: clamp(2rem, 5vw, 4rem); line-height: 1.05; max-width: 16em }
+.contact .links { margin-top: 2rem; align-items: center }
+.drawing text { fill: var(--ink); font-size: 25px; font-weight: 550 }
+.drawing .big { font-size: 36px; font-weight: 650 }
+.drawing .dim { fill: var(--soft); font-size: 22px }
+.drawing .on { fill: var(--ground) }
+.drawing .chip { fill: var(--field) }
+.drawing .paper { fill: var(--ink) }
+.drawing .yes { fill: var(--red) }
+.drawing .no { fill: none; stroke: var(--soft); stroke-width: 2 }
+.drawing :is(.wire, .fold, .lines) { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round }
+.drawing .fold { stroke: var(--ground) }
+.drawing .lines { stroke: var(--soft); stroke-width: 6; opacity: .5 }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise { from { opacity: 0; translate: 0 2rem } }
+  .hero h1, .who { animation: rise .7s cubic-bezier(.2, .7, .2, 1) backwards }
+  .who { animation-delay: .12s }
+  .drawing { transition: scale .3s }
+  .cards li:hover :is(.drawing) { scale: 1.015 }
+  @supports (animation-timeline: view()) {
+    .did-list li, .cards li, .contact h2 { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 60% }
+  }
+}
+
+/* The recorded run */
+.board { background: linear-gradient(90deg, var(--raised) 55%, var(--field) 55%); padding-bottom: 1.5rem }
+.heads, .calm, .hit { display: grid; grid-template-columns: 55fr 45fr }
+.heads p { padding: 1rem 1.5rem; font-weight: 600 }
+.heads p:first-child, .did, .note { padding-left: var(--edge) }
+.clock { font-variant-numeric: tabular-nums }
+.calm, .hit { border-top: 1px solid var(--line) }
+.calm, .bar + ol > .hit:first-child { border-top: 0 }
+.did { display: grid; grid-template-columns: 4.75rem 1fr; padding-block: .85rem; padding-right: 1.5rem }
+.did p { font-weight: 550; line-height: 1.4 }
+.did code { display: block; margin-top: .2rem; font-size: .8125rem; line-height: 1.55; color: var(--soft) }
+.ms { font: 500 .875rem/1.7 'Geist Mono', monospace; color: var(--soft) }
+.hit > ul { display: grid; gap: 1px }
+.hit > ul li { display: flex; align-items: center; background: var(--red); color: var(--ground); font-weight: 600; font-size: .9375rem; line-height: 1.3; padding: .6rem 1.5rem }
+.none { padding: .85rem 1.5rem; font-weight: 600 }
+.note { padding-block: 1.25rem 0; padding-right: 47%; font-size: .875rem; color: var(--soft); border-top: 1px solid var(--line) }
+details { margin-top: .25rem }
+summary { cursor: pointer; padding: .4rem 0; font-size: .9375rem; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px }
+details p { font-weight: 400 !important; font-size: .9375rem; padding: .35rem 0 .6rem }
+.board :is(.did, .hit li) { transition: opacity .2s, background .2s, color .2s }
+.playing .hit:not(.ran) .did { opacity: .16 }
+.playing .hit:not(.fired) > ul li { background: transparent; color: transparent }
+/* A link to one run also shows the heading above it */
+#simple, #harder { scroll-margin-top: 8rem }
+.again { background: none; border: 0; padding: .5rem 0; min-height: 44px; color: var(--ink); font: inherit; font-weight: 600; text-decoration: underline 1px var(--red); text-underline-offset: .25em; cursor: pointer }
+.again:hover { text-decoration-thickness: 2px }
+.again:disabled { visibility: hidden }
+
+/* Write-ups */
+figcaption { color: var(--soft); font-size: .9375rem; margin-top: .75rem }
+body > footer .links { gap: 0 1.5rem }
+body > footer p { padding-block: .5rem }
+body > footer .links { padding: 0 }
+
+/* How it works: two places, three steps each */
+.map { margin-top: 2.5rem }
+.map > div { background: var(--raised); padding: 1.5rem clamp(1.25rem, 2.5vw, 2rem) 2rem }
+.map > .lab { background: var(--field); border-radius: 0 0 10px 10px }
+.map > div:first-child { border-radius: 10px 10px 0 0 }
+.where { font-weight: 600; color: var(--soft) }
+.lab .where, .lab li p { color: var(--ink) }
+.map ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5rem; margin-top: 1.25rem }
+.map li { position: relative; border-top: 3px solid var(--red); padding-top: 1rem }
+.map li p { color: var(--soft); margin-top: .35rem; font-size: 1rem }
+.map li + li::before { content: '\2192'; position: absolute; left: -2.5rem; top: -1.1rem; font-size: 1.5rem; line-height: 1.3; color: var(--red) }
+.pass { padding: .8rem clamp(1.25rem, 2.5vw, 2rem); font-weight: 600 }
+.pass::before { content: '\2193'; color: var(--red); margin-right: .75rem }
+.bar { height: 3px; background: var(--line) }
+.bar i { display: block; height: 100%; background: var(--red); transform: scaleX(0); transform-origin: left }
+[hidden] { display: none !important }
+.pick { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem }
+.tabs { display: flex; border: 1px solid var(--soft); border-radius: 4px }
+.tabs button { background: none; border: 0; border-radius: 2px; color: var(--ink); font: inherit; font-weight: 600; padding: .5rem 1.25rem; min-height: 46px; cursor: pointer }
+.tabs [aria-pressed=true] { background: var(--ink); color: var(--ground) }
+.intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 3rem; padding-block: 1.25rem 2rem }
+.intro p { max-width: 40rem; color: var(--soft) }
+.files { padding-top: 1.25rem }
+.fine { color: var(--soft) }
+.score { margin: 2.5rem 0 2rem }
+.score li { display: grid; grid-template-columns: 11rem 24rem 1fr; gap: .4rem 2rem; align-items: center; border-top: 1px solid var(--line); padding: .8rem 0 }
+.score li > div { display: flex; align-items: center; gap: 1rem; white-space: nowrap }
+.score p { color: var(--soft); font-size: .9375rem; line-height: 1.5 }
+.sq { display: flex; gap: 4px }
+.sq i { width: 1.1rem; height: 1.1rem; background: var(--red); border-radius: 2px }
+.sq i.miss { background: none; border: 2px solid var(--soft) }
+
+@media (min-width: 761px) {
+  /* The heading stays beside its list while the list is read */
+  .hero { grid-template-columns: 6fr 6fr; gap: 4rem; align-content: center; align-items: end }
+  .hero .who { grid-template-columns: minmax(0, 1fr); padding-bottom: 1.5rem }
+  .did > div { position: relative }
+  .did p:first-child { padding-right: 5.5rem }
+  .did details { margin: 0 }
+  .did summary { position: absolute; right: 0; top: 0; padding: 0 0 .4rem }
+  .split:not(#result) > :first-child { position: sticky; top: 5rem; align-self: start }
+}
+/* Short laptop windows: a tighter board, so the whole run fits and can play in place */
+@media (min-width: 761px) and (max-height: 800px) {
+  .heads p { padding-block: .6rem }
+  .did, .none { padding-block: .45rem }
+  .did p { line-height: 1.3 }
+  .did code { margin-top: .1rem; line-height: 1.4 }
+  .hit > ul li { padding-block: .3rem; font-size: .875rem }
+}
+@media (max-width: 760px) {
+  .extra { display: none }
+  .showcase:has(video) { padding: 0 0 1rem; margin-inline: calc(var(--edge) * -1); border-radius: 0 }
+  .showcase video { border-radius: 0 }
+  .showcase:has(video) > :not(video) { margin-inline: var(--edge) }
+  nav { gap: 0 1rem; font-size: 1rem }
+  header nav { font-size: .95rem; gap: 0 .75rem }
+  .sq { gap: 3px }
+  .sq i { width: 1rem; height: 1rem }
+  .split, .who, .cards, .heads, .calm, .hit { grid-template-columns: minmax(0, 1fr) }
+  .board { background: var(--raised) }
+  .heads { position: sticky; top: 0; z-index: 1; background: var(--raised) }
+  #simple .heads, #harder .heads { top: 3.6rem }
+  .heads p { padding: .8rem 1.25rem 0 }
+  .heads p:last-child { padding: 0 1.25rem .8rem; font-weight: 450; color: var(--soft) }
+  .did { grid-template-columns: 4rem 1fr; padding-right: 1.25rem }
+  .hit > ul li, .none { padding-inline: calc(var(--edge) + 4rem) 1.25rem }
+  .none { padding-top: 0 }
+  .note { padding-right: 1.25rem }
+  .map ol, .score li, .pairs, .cards li:last-child:nth-child(odd) { grid-template-columns: minmax(0, 1fr) }
+  .map ol { gap: 2.5rem }
+  .map li + li::before { content: '\2193'; left: 0; top: -2.4rem; font-size: 1.1rem }
+}
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none } *  { transition: none !important; scroll-behavior: auto !important } }

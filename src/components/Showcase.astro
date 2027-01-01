@@ -1,0 +1,15 @@
+---
+/** The large picture at the top of a project page. With `video`, the picture is what shows before it plays. */
+interface Props { image: string; width: number; height: number; alt: string; caption: string; video?: string; transcript?: string[] }
+const { image, width, height, alt, caption, video, transcript } = Astro.props;
+if (video && !transcript) throw new Error('A video needs a transcript: what each scene shows, for people who cannot see it');
+---
+<figure class="showcase">
+  {video ? (
+    <video controls playsinline preload="metadata" poster={image} width={width} height={height} aria-label={alt}>
+      <source src={video} type="video/mp4" />
+    </video>
+  ) : <a href={image}><img src={image} width={width} height={height} alt={alt} /></a>}
+  <figcaption>{caption}</figcaption>
+  {transcript && <details><summary>Read what happens in the video</summary><ol>{transcript.map((t) => <li>{t}</li>)}</ol></details>}
+</figure>

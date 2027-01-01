@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects } from '../lib/site';
+---
+<Base title="Page not found: Ash" description="This page does not exist.">
+  <div class="wide top"><h1>This page does not exist</h1><p class="links"><a class="button" href="/">Go to the home page</a>{projects.map((p) => <a href={p.href}>{p.name}</a>)}</p></div>
+</Base>

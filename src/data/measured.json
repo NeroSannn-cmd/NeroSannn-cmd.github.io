@@ -1,0 +1,58 @@
+[
+ {
+  "id": "T1547.001",
+  "name": "Start at logon",
+  "valid": 14,
+  "caught": 6,
+  "missed": "Startup-folder tricks and lesser-known registry keys. The rules only watch commands, not registry or file changes."
+ },
+ {
+  "id": "T1053.005",
+  "name": "Scheduled tasks",
+  "valid": 10,
+  "caught": 10,
+  "missed": ""
+ },
+ {
+  "id": "T1490",
+  "name": "Block recovery",
+  "valid": 10,
+  "caught": 8,
+  "missed": "Backups removed with del, and System Restore switched off in the registry."
+ },
+ {
+  "id": "T1105",
+  "name": "Bring in files",
+  "valid": 3,
+  "caught": 0,
+  "missed": "All three. Two had no matching rule, and the third got a rule that could not fire."
+ },
+ {
+  "id": "T1136.001",
+  "name": "Create accounts",
+  "valid": 3,
+  "caught": 3,
+  "missed": ""
+ },
+ {
+  "id": "T1140",
+  "name": "Unpack hidden files",
+  "valid": 2,
+  "caught": 1,
+  "missed": "A renamed Windows tool. I have since fixed how Verdict follows renamed programs."
+ },
+ {
+  "id": "T1218.010",
+  "name": "Abuse regsvr32",
+  "valid": 1,
+  "caught": 1,
+  "missed": ""
+ },
+ {
+  "id": "T1543.003",
+  "name": "Install a service",
+  "valid": 1,
+  "caught": 1,
+  "missed": ""
+ }
+]

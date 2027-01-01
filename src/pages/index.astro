@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import TriagePicture from '../components/TriagePicture.astro';
+import VerdictPicture from '../components/VerdictPicture.astro';
+import { cv, github, linkedin, projects } from '../lib/site';
+const pictures: Record<string, typeof VerdictPicture> = { '/projects/verdict/': VerdictPicture, '/projects/triage-agents/': TriagePicture };
+---
+<Base title="Ash, SOC analyst" description="Ash is a SOC analyst in Singapore, moving into incident response and detection engineering. Experience, projects and CV.">
+  <section class="wide hero">
+    <h1>Ash</h1>
+    <div class="who">
+      <p class="role">SOC analyst moving into incident response and detection engineering.</p>
+      <div>
+        <p>I have been curious about computers and malware since I was young, and that became my career. I live in Singapore.</p>
+        <p class="links"><a class="button" href={cv}>Read my CV</a><a href={linkedin}>LinkedIn</a><a href={github}>GitHub</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wide band split" id="experience">
+    <div>
+      <h2>Experience</h2>
+      <h3>SOC Specialist Intern, Univers</h3>
+      <p>August 2025 to June 2026</p>
+    </div>
+    <ul class="did-list">
+      <li><h3>Worked L1 and L2 cases</h3><p>20 to 30 in a typical run of three 12-hour shifts, across many different attack vectors.</p></li>
+      <li><h3>Reviewed 300+ cases</h3><p>A second look at other analysts' work, to catch anything that was missed.</p></li>
+      <li><h3>Built two AI triage agents</h3><p>They do the first pass on alerts. The phishing agent was approved for routine use.</p></li>
+      <li><h3>Hunted, wrote rules and trained</h3><p>I ran threat hunts, wrote detection rules, and led a tabletop exercise for seven junior analysts.</p></li>
+    </ul>
+  </section>
+
+  <section class="wide band" id="projects">
+    <h2>Projects</h2>
+    <ul class="cards">{projects.map((p) => {
+      const Picture = pictures[p.href];
+      return <li><Picture /><div><h3><a href={p.href}>{p.name}</a></h3><p>{p.line}</p><p class="kind">{p.kind}</p></div></li>;
+    })}</ul>
+  </section>
+
+  <section class="wide band split" id="community">
+    <h2>Study and community</h2>
+    <ul class="did-list">
+      <li><h3>President of HexTech, 2024 to 2025</h3><p>I led the team behind Republic Polytechnic's cybersecurity interest group. We ran nearly 10 workshops, usually for 50 to 60 people. The largest had 90.</p></li>
+      <li><h3>Top 15, Cyber Defenders Discovery Camp 2024</h3><p>In the Poly/ITE category, with solo qualifying rounds.</p></li>
+      <li><h3>OffSec Certified CyberCore (OSCC-SEC)</h3><p>December 2025, valid until November 2028.</p></li>
+      <li><h3>Diploma in Infocomm Security Management</h3><p>Republic Polytechnic, 2022 to 2026.</p></li>
+    </ul>
+  </section>
+
+  <section class="wide band contact" id="contact">
+    <h2>Hiring for incident response or detection?</h2>
+    <p class="links"><a class="button" href={linkedin}>Message me on LinkedIn</a><a href={cv}>Read my CV</a></p>
+  </section>
+</Base>

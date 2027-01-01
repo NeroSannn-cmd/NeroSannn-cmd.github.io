@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- Source of public/Ash-CV.pdf. Print with: msedge --headless --no-pdf-header-footer --print-to-pdf=... cv/cv.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ashish (Ash) Pandey, CV</title>
+<style>
+@page { size: A4; margin: 17mm 19mm 16mm }
+* { margin: 0; padding: 0; box-sizing: border-box }
+body { font: 10.8pt/1.38 Calibri, Carlito, sans-serif; color: #111 }
+a { color: inherit; text-decoration: none }
+h1 { font: 700 21pt/1.1 Cambria, Georgia, serif }
+.contact { margin: 1.5mm 0 4mm }
+h2 { font: 700 12.5pt/1.2 Cambria, Georgia, serif; border-bottom: .75pt solid #111; padding-bottom: .6mm; margin: 5mm 0 2mm; break-after: avoid }
+.job { display: flex; justify-content: space-between; gap: 6mm; margin-top: 2.6mm; break-after: avoid }
+h2 + .job { margin-top: 0 }
+.job span { white-space: nowrap }
+.org { font-style: italic; break-after: avoid }
+.sub { margin-top: 1.6mm; font-weight: 700; break-after: avoid }
+ul { padding-left: 4.6mm; margin-top: .5mm }
+li { margin-top: .6mm; break-inside: avoid }
+p + p { margin-top: 1mm }
+</style>
+</head>
+<body>
+<h1>Ashish (Ash) Pandey</h1>
+<p class="contact">Singapore &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/ashish-pandey-rp/">linkedin.com/in/ashish-pandey-rp</a> &nbsp;|&nbsp; <a href="https://github.com/NeroSannn-cmd">github.com/NeroSannn-cmd</a> &nbsp;|&nbsp; <a href="https://nerosannn-cmd.github.io">nerosannn-cmd.github.io</a></p>
+<p>Cybersecurity diploma holder with about a year in a SOC, working 12-hour shifts on L1 and L2 cases across many different attack vectors. Looking for incident response and detection work.</p>
+
+<h2>Experience</h2>
+<div class="job"><b>SOC Specialist Intern</b><span>Aug 2025 – Jun 2026</span></div>
+<p class="org">Univers, Singapore (hybrid)</p>
+<p class="sub">Cases and investigation</p>
+<ul>
+<li>Handled 20–30 cases over a typical three-shift run in Google SecOps SOAR, where one case often merges many alerts, and investigated the endpoint side in Microsoft Defender for Endpoint.</li>
+<li>Second-checked 300+ cases handled by other analysts for anything missed.</li>
+<li>Followed privilege escalation and irregular beaconing back through device timelines.</li>
+<li>Ran threat hunts, reviewed threat intelligence, wrote detection rules and contributed to the quarterly reports for SOC management.</li>
+<li>Looked into phishing that hid behind an email provider’s redirect links (T1566.002) and wrote KQL to hunt for more of it.</li>
+</ul>
+<p class="sub">Automation</p>
+<ul>
+<li>Built a phishing triage agent in Microsoft Security Copilot. It pulls email evidence with KQL and gives a verdict with its reasons, and the analyst makes the call. Reworked it over several versions from analyst feedback until it was approved for routine use in June 2026.</li>
+<li>Built a second agent for endpoint alerts, which rebuilds the process tree and checks file signing and prevalence. It was still in testing when I left.</li>
+<li>Wrote the VirusTotal and AbuseIPDB plugins (OpenAPI 3.0) that work alongside the agents.</li>
+<li>Traced problems in a Power Automate threat feed to throttling and overlapping runs.</li>
+</ul>
+<p class="sub">Training</p>
+<ul>
+<li>Ran a social engineering tabletop exercise for seven junior analysts and wrote up the gaps they had in common.</li>
+<li>Made the refresher deck for an analyst’s first day on shift.</li>
+</ul>
+
+<h2>Projects</h2>
+<div class="job"><b>Verdict, a malware triage tool</b><span>Dec 2026</span></div>
+<p class="org">Python, FastAPI, Next.js, YARA, Sigma, Claude. Written with AI coding tools. Code on GitHub.</p>
+<ul>
+<li>Upload a file and get a verdict, indicators and matching detection rules, without the file being run. Handles Windows programs, Office files, PDFs and scripts.</li>
+<li>Code, not the AI model, sets the limits on each verdict and picks every rule, so text hidden in a file can’t talk its way to “clean”.</li>
+<li>Fixed a false alarm on a legitimate Steam installer, and a malicious kernel driver that was first rated clean.</li>
+</ul>
+<div class="job"><b>Detection lab for Verdict</b><span>Dec 2026</span></div>
+<p class="org">Hyper-V, Windows 11, Sysmon, Splunk, Atomic Red Team, PowerShell</p>
+<ul>
+<li>Built an isolated Windows machine and ran 47 public attack tests and 20 ordinary admin commands against the rules Verdict had picked. Committed my predictions before the run.</li>
+<li>Caught 30 of the 44 tests that could run, with 3 false alarms in 20. Published every miss with its cause.</li>
+</ul>
+
+<h2>Leadership and community</h2>
+<div class="job"><b>President, HexTech</b> <span>2024 – 2025</span></div>
+<p class="org">Republic Polytechnic</p>
+<ul>
+<li>Led the student team behind this cybersecurity interest group. We ran close to 10 workshops in my year, usually for 50–60 people, and 90 for digital forensics. Most had a CTF built in, with reverse engineering and penetration testing among the topics.</li>
+</ul>
+<div class="job"><b>Secretary, School of Infocomm Club</b> <span>2024 – 2025</span></div>
+<p class="org">Republic Polytechnic</p>
+<ul>
+<li>Also Assistant Vice President of its Technology and Industry Division.</li>
+</ul>
+<div class="job"><b>Teaching and volunteering</b><span>2023 – 2024</span></div>
+<ul>
+<li>Assistant trainer, Youth Cyber Exploration Programme 2024.</li>
+<li>Organiser, Cyber Workshop for Elderly 2023 and Republic Polytechnic Tech Challenge 2024.</li>
+<li>Volunteer, PA x AiSP Cyber Wellness Outreach 2024. Student leader, Orientation Programme 2024.</li>
+</ul>
+
+<h2>Competition</h2>
+<ul>
+<li>Cyber Defenders Discovery Camp 2024: Top 15, Poly/ITE category (solo qualifiers).</li>
+</ul>
+
+<h2>Education and certification</h2>
+<div class="job"><b>Diploma in Infocomm Security Management</b><span>2022 – 2026</span></div>
+<p class="org">Republic Polytechnic</p>
+<div class="job"><b>OffSec Certified CyberCore (OSCC-SEC)</b><span>Dec 2025, valid to Nov 2028</span></div>
+
+<h2>Tools</h2>
+<p><b>At work:</b> Defender for Endpoint and Office 365, Google SecOps SOAR, Security Copilot, KQL</p>
+<p><b>From projects:</b> Splunk, Sysmon, Sigma, YARA, MITRE ATT&amp;CK, Hyper-V, PowerShell, Python, FastAPI</p>
+</body>
+</html>

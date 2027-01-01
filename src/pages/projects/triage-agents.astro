@@ -1,0 +1,26 @@
+---
+import Project from '../../layouts/Project.astro';
+import TriagePicture from '../../components/TriagePicture.astro';
+---
+<Project made="Microsoft Security Copilot, KQL, OpenAPI, VirusTotal, AbuseIPDB">
+  <figure slot="media" class="showcase"><TriagePicture /><figcaption>The phishing agent, as a drawing. The real screens belong to Univers.</figcaption></figure>
+
+  <Fragment slot="did">
+    <p class="lead">Many alerts need the same first steps, and on a long shift it is easy to skip one. I built agents that do that first pass the same way every time and show their reasons.</p>
+    <ul class="pairs">
+      <li><h3>Phishing agent</h3><p>It pulls the evidence for an email with KQL, then suggests a verdict with its confidence and reasons. Analysts' corrections shaped each new version.</p></li>
+      <li><h3>Endpoint agent</h3><p>It rebuilds what ran on a machine as a tree, checks whether each file is signed and how common it is, and turns those signs into a score.</p></li>
+      <li><h3>Reputation plugins</h3><p>They connect the agents to VirusTotal and AbuseIPDB through OpenAPI. A bad reputation can support a verdict, but never decides it alone.</p></li>
+    </ul>
+  </Fragment>
+
+  <Fragment slot="result">
+    <h2>Approved for routine use in June 2026</h2>
+    <p>The phishing agent passed several rounds of analyst feedback. By my estimate it supported more than 50 cases, and analysts kept about 9 in 10 of its verdicts. The endpoint agent was in testing when I left.</p>
+  </Fragment>
+
+  <Fragment slot="learned">
+    <li><h3>More data can make an agent worse</h3><p>A busy machine produced more activity than the model could hold. Summarising the normal activity and capping the results fixed it.</p></li>
+    <li><h3>Decide how to measure it first</h3><p>I now write down my predictions before a test, then count hits and misses, as I did for Verdict.</p></li>
+  </Fragment>
+</Project>

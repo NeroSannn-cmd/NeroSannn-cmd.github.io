@@ -1,0 +1,15 @@
+---
+const rules = ['New account', 'Logon task', 'Backup wipe'];
+---
+<svg class="drawing" viewBox="0 0 800 500" role="img" aria-label="Drawing: a script goes in, Verdict calls it likely malicious, and picks rules for a new account, a logon task and a backup wipe">
+  <path class="wire" d="M174 250H252" />
+  {rules.map((_, i) => <path class="wire" d={`M478 250 C522 250 502 ${130 + i * 120} 546 ${130 + i * 120}`} />)}
+  <path class="paper" d="M44 178a8 8 0 0 1 8-8H134l40 40V322a8 8 0 0 1-8 8H52a8 8 0 0 1-8-8Z" />
+  <path class="fold" d="M134 172V210H172" />
+  <text class="on" x="109" y="280" text-anchor="middle">.bat</text>
+  <rect class="chip" x="252" y="140" width="226" height="220" rx="8" />
+  <text class="dim" x="276" y="188">Verdict</text>
+  <text class="big" x="276" y="232">Likely</text><text class="big" x="276" y="272">malicious</text>
+  <path class="lines" d="M276 306h170M276 330h120" />
+  {rules.map((r, i) => <g><rect class="chip" x="546" y={96 + i * 120} width="210" height="68" rx="8" /><text x="651" y={139 + i * 120} text-anchor="middle">{r}</text></g>)}
+</svg>

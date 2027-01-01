@@ -1,0 +1,30 @@
+{
+  "about": "Result file of one recorded lab run. Changed for publishing: times are written with their UTC offset, and the temporary folder path is shortened to %TEMP%. Nothing else was edited.",
+  "scenario": "simple",
+  "verdict_label": "suspicious",
+  "sample_sha256": "226191ec57557c274faafcdd100f582e47889f779829e4224ec8a7b25c1ab27b",
+  "rules_offered": 1,
+  "harmless_commands": {
+    "rule_matches": [],
+    "alerts": 0
+  },
+  "logged_commands_that_matched": [
+    {
+      "time": "2026-12-30T19:07:43.902+08:00",
+      "rule": "New User Created Via Net.EXE",
+      "command": "net  user demo_helper /add"
+    },
+    {
+      "time": "2026-12-30T19:07:43.908+08:00",
+      "rule": "New User Created Via Net.EXE",
+      "command": "C:\\WINDOWS\\system32\\net1  user demo_helper /add"
+    }
+  ],
+  "splunk_alerts": [
+    {
+      "time": "2026-12-30T19:08:01+08:00",
+      "rule": "New User Created Via Net.EXE"
+    }
+  ],
+  "sample_output": "The command completed successfully."
+}

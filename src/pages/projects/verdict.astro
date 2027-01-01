@@ -1,0 +1,90 @@
+---
+import Project from '../../layouts/Project.astro';
+import Replay from '../../components/Replay.astro';
+import Scoreboard from '../../components/Scoreboard.astro';
+import Showcase from '../../components/Showcase.astro';
+import simple from '../../data/simple.json';
+import chain from '../../data/chain.json';
+import { projects } from '../../lib/site';
+const { repo } = projects.find((p) => p.name === 'Verdict')!;
+const transcript = [
+  "I start the demo with one command. Verdict reads a script called chain.bat without running it.",
+  "Verdict answers: likely malicious, 92% confidence, with 10 matching rules. The report explains what the script would do and lists the rules.",
+  "The lab machine goes back to a clean state, and the 10 rules are loaded into Splunk as alerts. Splunk's alert list is empty.",
+  "Ordinary admin commands run first. After about a minute there are still zero alerts.",
+  "The script runs. Its seven commands take a fifth of a second.",
+  "All 10 rules fire. Splunk lists the same 10 alerts, about half a minute after the attack.",
+];
+const file = (path: string) => `${repo}/blob/main/${path}`;
+---
+<Project made="Python, FastAPI, Next.js, Claude, Sigma, Sysmon, Splunk, Hyper-V">
+  <Showcase slot="media" video="/videos/verdict.mp4" image="/videos/verdict.jpg" width={1600} height={1000}
+    alt="Video, no sound: Verdict reads a script, the lab runs it, and ten alerts appear in Splunk"
+    caption="The harder run from start to finish, recorded in my lab. No sound. Waits are sped up and sign-ins are cut."
+    transcript={transcript} />
+
+  <Fragment slot="did">
+    <p class="lead">Someone forwards you a script and asks if it is safe. Plenty of tools will hand you detection rules for it. Few tell you whether those rules would really fire, so I built the tool and a lab to test it.</p>
+    <div class="map">
+      <div>
+        <p class="where">On my computer</p>
+        <ol>
+          <li><h3>Read the file</h3><p>In a separate process with time and memory limits. The file is never run.</p></li>
+          <li><h3>Explain it</h3><p>A Claude model writes the report. Code limits which label it may give, so text hidden in the file can't talk it into "clean".</p></li>
+          <li><h3>Pick the rules</h3><p>From 860 published SigmaHQ rules, by code. The model never writes detection logic.</p></li>
+        </ol>
+      </div>
+      <p class="pass">The sample and its rules go into the lab</p>
+      <div class="lab">
+        <p class="where">In a virtual machine with no network</p>
+        <ol start="4">
+          <li><h3>Load the rules</h3><p>Each one becomes a Splunk alert.</p></li>
+          <li><h3>Run the sample</h3><p>Sysmon logs every program that starts.</p></li>
+          <li><h3>See what fires</h3><p>Then the machine goes back to a clean state.</p></li>
+        </ol>
+      </div>
+    </div>
+  </Fragment>
+
+  <Fragment slot="result">
+    <h2>30 of 44 attack tests caught</h2>
+    <div>
+      <p>The tests are public ones from Atomic Red Team, run in my own lab. Of 20 harmless admin commands, 3 raised a false alarm.</p>
+      <p class="links"><a href="#detail">See every test</a></p>
+    </div>
+  </Fragment>
+
+  <Fragment slot="learned">
+    <li><h3>A matching rule can still be useless</h3><p>Commands such as copy and del start no new process, so a process rule never sees them. Verdict now leaves those rules out.</p></li>
+    <li><h3>My rehearsal was too forgiving</h3><p>I practised against a fake Splunk that accepted a time format the real one refused, and the first real run failed.</p></li>
+    <li><h3>The lab can raise its own alarms</h3><p>Four of my first seven false alarms came from the way the lab started each script. I fixed the scoring and published the correction.</p></li>
+  </Fragment>
+
+  <Fragment slot="simple">
+    <div class="wide intro">
+      <p>A script adds a user account. Verdict calls it suspicious and picks one rule.</p>
+      <button class="again" type="button" data-again="run-simple" hidden>Play again</button>
+    </div>
+    <div id="run-simple"><Replay run={simple} /></div>
+    <p class="wide links files"><a href="/evidence/simple-result.json" download>Result file</a><a href="/evidence/simple.bat.txt" download>Sample as text (do not run it)</a></p>
+  </Fragment>
+
+  <Fragment slot="harder">
+    <div class="wide intro">
+      <p>A fake updater hides a tool, adds an administrator and wipes the restore copies. Verdict calls it likely malicious and picks ten rules.</p>
+      <button class="again" type="button" data-again="run-chain" hidden>Play again</button>
+    </div>
+    <div id="run-chain"><Replay run={chain} /></div>
+    <p class="wide links files"><a href="/evidence/chain-result.json" download>Result file</a><a href="/evidence/chain.bat.txt" download>Sample as text (do not run it)</a><a href="/images/report.png">Verdict's report</a><a href={file('lab/README.md')}>Build the lab yourself</a></p>
+    <figure class="wide proof"><a href="/images/splunk-alerts.png"><img src="/images/splunk-alerts.png" width="496" height="481" loading="lazy" alt="Splunk's list of triggered alerts at 19:16:01 and 19:16:02, with 8 of the 10 in view" /></a><figcaption>Splunk's own list of the alerts, 8 of 10 in view</figcaption></figure>
+  </Fragment>
+
+  <Fragment slot="detail">
+    <h2>Every test, by type</h2>
+    <p class="lead">One square is one test, and an empty square got through.</p>
+    <Scoreboard />
+    <p class="lead">With 44 tests, the real catch rate could be anywhere from 53% to 80%. I expect less against real attacks, because rule authors use these same tests.</p>
+    <p class="links"><a href={file('lab/measured/RESULTS.md')}>Full results</a><a href={file('LIMITS.md')}>Known limits</a></p>
+  </Fragment>
+</Project>
+<script>import '../../components/replay';</script>

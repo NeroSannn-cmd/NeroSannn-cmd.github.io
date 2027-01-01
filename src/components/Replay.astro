@@ -1,0 +1,42 @@
+---
+/** A recorded lab run. Complete without JavaScript; with it, the run plays once when the reader reaches it. */
+interface Rule { name: string; alertAt: string; why: string; author: string }
+interface Run { alertAfter: number; harmless: string[]; steps: { ms: number; command: string; meaning: string; goal: string; logged: { at: string }[]; rules: Rule[] }[] }
+interface Props { run: Run }
+const { run } = Astro.props;
+const count = (n: number) => `${n} ${n === 1 ? 'alert' : 'alerts'}`;
+const summary = `Splunk raises ${count(run.steps.reduce((n, s) => n + s.rules.length, 0))}, ${run.alertAfter} seconds later`;
+const parts = (command: string) => command.split(/(?<=\\)/);
+---
+<section class="board" aria-label="Recorded attack and the alerts it raised" data-wait={run.alertAfter}>
+  <div class="heads"><p>The attack</p><p class="clock">{summary}</p></div>
+  <div class="bar" aria-hidden="true"><i></i></div>
+  <div class="calm">
+    <div class="did"><span class="ms">First</span><div>
+      <p>Five ordinary admin commands</p>
+      <details><summary>Show them</summary>{run.harmless.map((c) => <code>{parts(c).map((p) => <>{p}<wbr /></>)}</code>)}</details>
+    </div></div>
+    <p class="none">No alerts</p>
+  </div>
+  <ol>
+    {run.steps.map((s) => (
+      <li class="hit" data-ms={s.ms}>
+        <div class="did">
+          <span class="ms">{s.ms} ms</span>
+          <div>
+            <p>{s.meaning}</p>
+            <code>{parts(s.command).map((p) => <>{p}<wbr /></>)}</code>
+            <details>
+              <summary>Why<span class="sr"> it was caught</span>?</summary>
+              <p>{s.goal}</p>
+              {s.rules.map((r) => <p>{s.rules.length > 1 && <strong>{r.name}: </strong>}{r.why}</p>)}
+              <p class="fine">Logged by Sysmon at {s.logged[0].at}. Alert at {[...new Set(s.rules.map((r) => r.alertAt))].join(' and ')}. {s.rules.length > 1 ? 'Rules' : 'Rule'} by {[...new Set(s.rules.map((r) => r.author))].join('; ')}.</p>
+            </details>
+          </div>
+        </div>
+        <ul>{s.rules.map((r) => <li>{r.name}</li>)}</ul>
+      </li>
+    ))}
+  </ol>
+  <p class="note">Rules by the <a href="https://github.com/SigmaHQ/sigma">SigmaHQ</a> community, picked by Verdict. The attack is slowed down here and the wait is shortened. Singapore time.</p>
+</section>

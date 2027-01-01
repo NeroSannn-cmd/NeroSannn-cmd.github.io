@@ -1,0 +1,46 @@
+---
+/** The page every project follows: what it is, a picture or video, what I did, the result, then detail.
+ * A missing part stops the build. The recorded runs and the detail are optional. */
+import Base from './Base.astro';
+import { projects } from '../lib/site';
+interface Props { made: string }
+const { made } = Astro.props;
+const at = projects.findIndex((p) => p.href === Astro.url.pathname.replace(/\/?$/, '/'));
+if (at < 0) throw new Error(`${Astro.url.pathname} is not in the project list in src/lib/site.ts`);
+const { name, line, repo } = projects[at];
+const next = projects[(at + 1) % projects.length];
+const has = (slot: string) => Astro.slots.has(slot);
+const parts = [['did', 'What I did'], ['result', 'Result'], ['learned', 'What I learned'], ...(has('simple') ? [['scenarios', 'Step by step']] : []), ...(has('detail') ? [['detail', 'In detail']] : [])];
+for (const slot of ['media', 'did', 'result', 'learned']) if (!has(slot)) throw new Error(`${name}: the "${slot}" part is missing`);
+if (has('simple') !== has('harder')) throw new Error(`${name}: recorded runs come in pairs, a simple one and a harder one`);
+---
+<Base title={`${name}: Ash`} description={line}>
+  <article>
+    <div class="wide top">
+      <h1>{name}</h1>
+      <div class="who">
+        <p class="role">{line}</p>
+        <div><p class="made">{made.split(', ').map((m, i) => <>{i > 0 && ', '}<span>{m}</span></>)}</p>{repo && <p class="links"><a class="button" href={repo}>See the code</a></p>}
+          <nav class="parts" aria-label="On this page"><p>On this page</p>{parts.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}</nav></div>
+      </div>
+    </div>
+    <div class="wide"><slot name="media" /></div>
+    <section class="wide band" id="did"><h2>What I did</h2><slot name="did" /></section>
+    <section class="wide band split" id="result"><slot name="result" /></section>
+    <section class="wide band split" id="learned"><h2>What I learned</h2><ul class="did-list"><slot name="learned" /></ul></section>
+    {has('simple') && (
+      <section class="band" id="scenarios">
+        <div class="wide pick">
+          <h2>Two runs, step by step</h2>
+          <p class="tabs" role="group" aria-label="Choose a run" hidden><button type="button" aria-controls="simple">Simple</button><button type="button" aria-controls="harder">Harder</button></p>
+        </div>
+        <div id="simple"><slot name="simple" /></div>
+        <div id="harder"><slot name="harder" /></div>
+      </section>
+    )}
+    {has('detail') && <section class="wide band" id="detail"><slot name="detail" /></section>}
+  </article>
+  {next.href !== projects[at].href && (
+    <nav class="wide band contact next" aria-label="More projects"><p>Next project</p><a href={next.href}>{next.name}</a></nav>
+  )}
+</Base>

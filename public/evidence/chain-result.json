@@ -1,0 +1,116 @@
+{
+  "about": "Result file of one recorded lab run. Changed for publishing: times are written with their UTC offset, and the temporary folder path is shortened to %TEMP%. Nothing else was edited.",
+  "scenario": "chain",
+  "verdict_label": "likely_malicious",
+  "sample_sha256": "242c2a58d31b8f497cf004fa7f5997850860573b0535098f1a661d5ed00d84bc",
+  "rules_offered": 10,
+  "harmless_commands": {
+    "rule_matches": [],
+    "alerts": 0
+  },
+  "logged_commands_that_matched": [
+    {
+      "time": "2026-12-30T19:15:22.070+08:00",
+      "rule": "Suspicious File Encoded To Base64 Via Certutil.EXE",
+      "command": "%TEMP%\\svc-update.tmp  -encode C:\\Windows\\win.ini %TEMP%\\stage.txt"
+    },
+    {
+      "time": "2026-12-30T19:15:22.070+08:00",
+      "rule": "File Encoded To Base64 Via Certutil.EXE",
+      "command": "%TEMP%\\svc-update.tmp  -encode C:\\Windows\\win.ini %TEMP%\\stage.txt"
+    },
+    {
+      "time": "2026-12-30T19:15:22.114+08:00",
+      "rule": "File Decoded From Base64/Hex Via Certutil.EXE",
+      "command": "%TEMP%\\svc-update.tmp  -decode %TEMP%\\stage.txt %TEMP%\\stage.dat"
+    },
+    {
+      "time": "2026-12-30T19:15:22.156+08:00",
+      "rule": "Suspicious Schtasks Schedule Type With High Privileges",
+      "command": "schtasks  /create /tn \"Updater Check\" /tr \"cmd.exe /c exit\" /sc onlogon /rl highest /f"
+    },
+    {
+      "time": "2026-12-30T19:15:22.156+08:00",
+      "rule": "Scheduled Task Creation Via Schtasks.EXE",
+      "command": "schtasks  /create /tn \"Updater Check\" /tr \"cmd.exe /c exit\" /sc onlogon /rl highest /f"
+    },
+    {
+      "time": "2026-12-30T19:15:22.181+08:00",
+      "rule": "Direct Autorun Keys Modification",
+      "command": "reg  add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v UpdaterCheck /t REG_SZ /d \"cmd.exe /c exit\" /f"
+    },
+    {
+      "time": "2026-12-30T19:15:22.181+08:00",
+      "rule": "Potential Persistence Attempt Via Run Keys Using Reg.EXE",
+      "command": "reg  add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v UpdaterCheck /t REG_SZ /d \"cmd.exe /c exit\" /f"
+    },
+    {
+      "time": "2026-12-30T19:15:22.190+08:00",
+      "rule": "New User Created Via Net.EXE",
+      "command": "net  user demo_helper /add"
+    },
+    {
+      "time": "2026-12-30T19:15:22.196+08:00",
+      "rule": "New User Created Via Net.EXE",
+      "command": "C:\\WINDOWS\\system32\\net1  user demo_helper /add"
+    },
+    {
+      "time": "2026-12-30T19:15:22.236+08:00",
+      "rule": "User Added to Local Administrators Group",
+      "command": "net  localgroup administrators demo_helper /add"
+    },
+    {
+      "time": "2026-12-30T19:15:22.241+08:00",
+      "rule": "User Added to Local Administrators Group",
+      "command": "C:\\WINDOWS\\system32\\net1  localgroup administrators demo_helper /add"
+    },
+    {
+      "time": "2026-12-30T19:15:22.269+08:00",
+      "rule": "Shadow Copies Deletion Using Operating Systems Utilities",
+      "command": "vssadmin  delete shadows /all /quiet"
+    }
+  ],
+  "splunk_alerts": [
+    {
+      "time": "2026-12-30T19:16:01+08:00",
+      "rule": "File Decoded From Base64/Hex Via Certutil.EXE"
+    },
+    {
+      "time": "2026-12-30T19:16:01+08:00",
+      "rule": "File Encoded To Base64 Via Certutil.EXE"
+    },
+    {
+      "time": "2026-12-30T19:16:01+08:00",
+      "rule": "New User Created Via Net.EXE"
+    },
+    {
+      "time": "2026-12-30T19:16:01+08:00",
+      "rule": "Potential Persistence Attempt Via Run Keys Using Reg.EXE"
+    },
+    {
+      "time": "2026-12-30T19:16:01+08:00",
+      "rule": "User Added to Local Administrators Group"
+    },
+    {
+      "time": "2026-12-30T19:16:02+08:00",
+      "rule": "Shadow Copies Deletion Using Operating Systems Utilities"
+    },
+    {
+      "time": "2026-12-30T19:16:02+08:00",
+      "rule": "Suspicious File Encoded To Base64 Via Certutil.EXE"
+    },
+    {
+      "time": "2026-12-30T19:16:02+08:00",
+      "rule": "Direct Autorun Keys Modification"
+    },
+    {
+      "time": "2026-12-30T19:16:02+08:00",
+      "rule": "Suspicious Schtasks Schedule Type With High Privileges"
+    },
+    {
+      "time": "2026-12-30T19:16:02+08:00",
+      "rule": "Scheduled Task Creation Via Schtasks.EXE"
+    }
+  ],
+  "sample_output": "1 file(s) copied.\r\n(null)\r\n(null)\r\n(null)\r\n(null)\r\n(null)\r\n(null)\r\nSUCCESS: The scheduled task \"Updater Check\" has successfully been created.\r\nThe operation completed successfully.\r\r\nThe command completed successfully.\r\n\r\nThe command completed successfully.\r\n\r\nvssadmin 1.1 - Volume Shadow Copy Service administrative command-line tool\r\n(C) Copyright 2001-2013 Microsoft Corp.\r\n\r\nNo items found that satisfy the query."
+}

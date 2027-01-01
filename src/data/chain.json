@@ -1,0 +1,191 @@
+{
+ "name": "chain",
+ "recorded": "2026-12-30",
+ "alertAfter": 40,
+ "harmless": [
+  "certutil -hashfile C:\\Windows\\win.ini SHA256",
+  "schtasks /query /fo LIST",
+  "reg add HKCU\\Software\\ExampleApp /v Theme /t REG_SZ /d dark /f",
+  "net user",
+  "vssadmin list shadows"
+ ],
+ "steps": [
+  {
+   "ms": 0,
+   "command": "svc-update.tmp -encode win.ini stage.txt",
+   "meaning": "Runs a Windows tool under a fake name, and packs a file with it",
+   "rules": [
+    {
+     "name": "Suspicious File Encoded To Base64 Via Certutil.EXE",
+     "alertAfter": 40,
+     "why": "Same tool and option, and the command names a file type that is rarely encoded for a good reason, here .tmp.",
+     "author": "Nasreddine Bencherchali (Nextron Systems)",
+     "alertAt": "19:16:02"
+    },
+    {
+     "name": "File Encoded To Base64 Via Certutil.EXE",
+     "alertAfter": 39,
+     "why": "The program is certutil and the command contains -encode. The new name did not hide it, because Windows also logs the original name stored inside the program.",
+     "author": "Florian Roth (Nextron Systems), Jonhnathan Ribeiro, oscd.community, Nasreddine Bencherchali (Nextron Systems)",
+     "alertAt": "19:16:01"
+    }
+   ],
+   "goal": "Attackers copy built-in tools to a new name so that a quick look at running programs shows nothing familiar.",
+   "logged": [
+    {
+     "at": "19:15:22.070",
+     "command": "%TEMP%\\svc-update.tmp  -encode C:\\Windows\\win.ini %TEMP%\\stage.txt"
+    }
+   ]
+  },
+  {
+   "ms": 44,
+   "command": "svc-update.tmp -decode stage.txt stage.dat",
+   "meaning": "Unpacks the file, the way hidden malware is often delivered",
+   "rules": [
+    {
+     "name": "File Decoded From Base64/Hex Via Certutil.EXE",
+     "alertAfter": 39,
+     "why": "The original name is certutil and the command contains -decode.",
+     "author": "Florian Roth (Nextron Systems), Jonhnathan Ribeiro, oscd.community",
+     "alertAt": "19:16:01"
+    }
+   ],
+   "goal": "Turning a file into plain text and back helps it slip past filters that look for programs.",
+   "logged": [
+    {
+     "at": "19:15:22.114",
+     "command": "%TEMP%\\svc-update.tmp  -decode %TEMP%\\stage.txt %TEMP%\\stage.dat"
+    }
+   ]
+  },
+  {
+   "ms": 86,
+   "command": "schtasks /create /tn \"Updater Check\" /tr \"cmd.exe /c exit\" /sc onlogon /rl highest /f",
+   "meaning": "Sets itself to start at every logon, with high rights",
+   "rules": [
+    {
+     "name": "Suspicious Schtasks Schedule Type With High Privileges",
+     "alertAfter": 40,
+     "why": "The new task runs at logon and asks for the highest rights.",
+     "author": "Nasreddine Bencherchali (Nextron Systems)",
+     "alertAt": "19:16:02"
+    },
+    {
+     "name": "Scheduled Task Creation Via Schtasks.EXE",
+     "alertAfter": 40,
+     "why": "schtasks was used to create a task. Administrators do this too, so this rule is a lead, not proof.",
+     "author": "Florian Roth (Nextron Systems)",
+     "alertAt": "19:16:02"
+    }
+   ],
+   "goal": "A task that starts at logon brings the malware back after every restart, here with the highest rights the user has.",
+   "logged": [
+    {
+     "at": "19:15:22.156",
+     "command": "schtasks  /create /tn \"Updater Check\" /tr \"cmd.exe /c exit\" /sc onlogon /rl highest /f"
+    }
+   ]
+  },
+  {
+   "ms": 111,
+   "command": "reg add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v UpdaterCheck /t REG_SZ /d \"cmd.exe /c exit\" /f",
+   "meaning": "Adds a second way to start, in case the first is found",
+   "rules": [
+    {
+     "name": "Direct Autorun Keys Modification",
+     "alertAfter": 40,
+     "why": "The reg tool adds something to a registry key that starts programs by itself.",
+     "author": "Victor Sergeev, Daniil Yugoslavskiy, oscd.community, Swachchhanda Shrawan Poudel (Nextron Systems)",
+     "alertAt": "19:16:02"
+    },
+    {
+     "name": "Potential Persistence Attempt Via Run Keys Using Reg.EXE",
+     "alertAfter": 39,
+     "why": "The reg tool adds an entry to the Run key.",
+     "author": "Florian Roth (Nextron Systems), Swachchhanda Shrawan Poudel (Nextron Systems)",
+     "alertAt": "19:16:01"
+    }
+   ],
+   "goal": "The Run key is a list of programs Windows starts at logon. It needs no special rights to change for your own account.",
+   "logged": [
+    {
+     "at": "19:15:22.181",
+     "command": "reg  add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v UpdaterCheck /t REG_SZ /d \"cmd.exe /c exit\" /f"
+    }
+   ]
+  },
+  {
+   "ms": 120,
+   "command": "net user demo_helper /add",
+   "meaning": "Creates a new account",
+   "rules": [
+    {
+     "name": "New User Created Via Net.EXE",
+     "alertAfter": 39,
+     "why": "The net tool was run with both user and add.",
+     "author": "Endgame, JHasenbusch (adapted to Sigma for oscd.community)",
+     "alertAt": "19:16:01"
+    }
+   ],
+   "goal": "A spare account lets an attacker come back even if the first way in is closed.",
+   "logged": [
+    {
+     "at": "19:15:22.190",
+     "command": "net  user demo_helper /add"
+    },
+    {
+     "at": "19:15:22.196",
+     "command": "C:\\WINDOWS\\system32\\net1  user demo_helper /add"
+    }
+   ]
+  },
+  {
+   "ms": 166,
+   "command": "net localgroup administrators demo_helper /add",
+   "meaning": "Makes that account an administrator",
+   "rules": [
+    {
+     "name": "User Added to Local Administrators Group",
+     "alertAfter": 39,
+     "why": "The command contains localgroup, administrators and /add.",
+     "author": "Florian Roth (Nextron Systems), Nasreddine Bencherchali (Nextron Systems)",
+     "alertAt": "19:16:01"
+    }
+   ],
+   "goal": "Administrator rights let the new account change anything on the machine.",
+   "logged": [
+    {
+     "at": "19:15:22.236",
+     "command": "net  localgroup administrators demo_helper /add"
+    },
+    {
+     "at": "19:15:22.241",
+     "command": "C:\\WINDOWS\\system32\\net1  localgroup administrators demo_helper /add"
+    }
+   ]
+  },
+  {
+   "ms": 199,
+   "command": "vssadmin delete shadows /all /quiet",
+   "meaning": "Deletes the restore copies, so files cannot be recovered",
+   "rules": [
+    {
+     "name": "Shadow Copies Deletion Using Operating Systems Utilities",
+     "alertAfter": 40,
+     "why": "vssadmin was run with both delete and shadows.",
+     "author": "Florian Roth (Nextron Systems), Michael Haag, Teymur Kheirkhabarov, Daniil Yugoslavskiy, oscd.community, Andreas Hunkeler (@Karneades)",
+     "alertAt": "19:16:02"
+    }
+   ],
+   "goal": "Ransomware does this just before encrypting, so that victims cannot roll their files back. The lab machine had none to delete, but the attempt was still seen.",
+   "logged": [
+    {
+     "at": "19:15:22.269",
+     "command": "vssadmin  delete shadows /all /quiet"
+    }
+   ]
+  }
+ ],
+ "sha256": "242c2a58d31b8f497cf004fa7f5997850860573b0535098f1a661d5ed00d84bc"
+}
